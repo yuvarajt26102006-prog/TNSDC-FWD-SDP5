@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Digital Portfolio</title>
+  <meta name="description" content="Simple, easy-to-edit single-file portfolio (HTML/CSS/JS)" />
+  <!--
+    HOW TO USE:
+    1) Open this file in a text editor.
+    2) Replace "Your Name", email, and project placeholders below.
+    3) Save and open in a browser to preview.
+    4) To publish: push to GitHub and enable GitHub Pages or upload to Netlify/Vercel.
+  -->
+  <style>
+    /* Simple, readable styles. Edit colors below. */
+    :root{
+      --bg:#f7f9fc; /* page background */
+      --card:#ffffff; /* card background */
+      --text:#0b2434; /* main text */
+      --muted:#546e7a; /* secondary text */
+      --accent:#3b82f6; /* primary accent (links/buttons) */
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);line-height:1.45}
+    .wrap{max-width:900px;margin:28px auto;padding:20px}
+
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:8px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:700}
+
+    h1{font-size:1.6rem;margin:0}
+    p{margin:8px 0}
+
+    .hero{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
+    .intro{flex:1;min-width:240px}
+    .sidebar{width:260px;min-width:200px}
+
+    .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+
+    .cta{margin-top:12px;display:flex;gap:8px}
+    .btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(10,20,30,0.06)}
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .project h3{margin:0 0 6px 0}
+    .tags{font-size:12px;color:var(--muted)}
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:#eef6ff;padding:6px 10px;border-radius:999px;font-weight:600}
+
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef6}
+    form button{margin-top:8px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:14px;text-align:center}
+
+    @media (max-width:720px){.projects{grid-template-columns:1fr}.sidebar{width:100%}}
+  </style>
+</head>
+<body>
+    <h2>My Digital profile</h2>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+     <div style="font-weight:700">T.YUVARAJ</div>
+          <div style="color:var(--muted);font-size:13px">Frontend Developer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects" style="color:var(--accent);text-decoration:none;font-weight:600">Projects</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="intro card">
+        <h1>Hi — I'm <span id="displayName">T.YUVARAJ</span></h1>
+        <p style="color:var(--muted)">I build useful web interfaces using HTML, CSS and JavaScript. This single-file portfolio is intentionally simple so it's easy to edit and share.</p>
+
+        <div class="cta">
+          <button class="btn btn-primary" onclick="scrollToSection('projects')">See projects</button>
+          <a class="btn btn-ghost" href="mailto:you@example.com">Email me</a>
+        </div>
+
+        <div class="projects" id="projects">
+          <!-- Replace the project titles and descriptions below -->
+          <article class="project card">
+            <div>
+              <h3>Project 1: Markting web developer</h3>
+              <div class="tags">Simple marketing site — HTML, CSS</div>
+              <p style="color:var(--muted);margin-top:8px">Simple markting site</p>
+            </div>
+          </article>
+
+          <article class="project card">
+            <div>
+              <h3>Project Two</h3>
+              <div class="tags">Dashboard / Data viz — JS</div>
+              <p style="color:var(--muted);margin-top:8px">Short description. Link to a live demo or GitHub repo if available.</p>
+            </div>
+          </article>
+
+          <article class="project card">
+            <div>
+              <h3>Project Three</h3>
+              <div class="tags">Component library</div>
+              <p style="color:var(--muted);margin-top:8px">What you solved: accessibility, theming, reuse, etc.</p>
+            </div>
+          </article>
+
+          <article class="project card">
+            <div>
+              <h3>Project Four</h3>
+              <div class="tags">Tooling / Build</div>
+              <p style="color:var(--muted);margin-top:8px">Small note about performance, automation or tests.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="sidebar card">
+        <div style="font-weight:700;">About</div>
+        <p style="color:var(--muted);margin-top:6px">Replace this with a one‑line bio. Example: "Frontend developer focused on fast, accessible web apps."</p>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700">Skills</div>
+          <div class="skills" style="margin-top:8px">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700">Contact</div>
+          <div style="color:var(--muted);margin-top:6px">Email: <a id="emailLink" href="mailto:you@example.com">you@example.com</a></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700">Download</div>
+          <div style="margin-top:6px"><a href="#" id="cvLink">Download CV (add file)</a></div>
+        </div>
+      </aside>
+    </main>
+
+    <section style="margin-top:16px" class="card">
+      <div style="font-weight:700">Contact me</div>
+      <form id="contactForm" onsubmit="submitForm(event)" style="margin-top:8px">
+        <input name="name" placeholder="Your name" required />
+        <input name="email" placeholder="you@example.com" type="email" required />
+        <textarea name="message" placeholder="Message" rows="4"></textarea>
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+      <div id="formMsg" style="color:var(--muted);margin-top:8px;font-size:14px"></div>
+    </section>
+
+    <footer>
+      <div>&copy; <span id="year"></span> Your Name — Digital Portfolio</div>
+    </footer>
+  </div>
+
+  <script>
+    // Small helpful JS that's easy to understand and change.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    }
+
+    function submitForm(ev){
+      ev.preventDefault();
+      const f = ev.target;
+      const name = f.name.value.trim();
+      const email = f.email.value.trim();
+      const msg = f.message.value.trim();
+      if(!name || !email){
+        document.getElementById('formMsg').textContent = 'Please add your name and email.';
+        return;
+      }
+      // Demo behaviour: open default mail client with prefilled subject/body.
+      const subject = encodeURIComponent('Portfolio contact from '+name);
+      const body = encodeURIComponent(msg + '
+
+' + name + ' | ' + email);
+      window.location.href = 'mailto:you@example.com?subject='+subject+'&body='+body;
+      document.getElementById('formMsg').textContent = 'Opening your email client...';
+    }
+
+    // Easy-to-edit function to quickly personalize the page using JS.
+    // Example: call personalize({name:'Ravi', email:'ravi@example.com'}) in the console or edit below.
+    function personalize(opts){
+      if(opts.name) document.getElementById('displayName').textContent = opts.name;
+      if(opts.email){
+        const link = document.getElementById('emailLink');
+        link.href = 'mailto:'+opts.email; link.textContent = opts.email;
+      }
+      if(opts.cv) document.getElementById('cvLink').href = opts.cv;
+    }
+
+    // Uncomment and edit the line below to personalize automatically when you open the file:
+    // personalize({name: 'Your Name', email: 'you@example.com', cv: 'resume.pdf'});
+  </script>
+</body>
+</html>
